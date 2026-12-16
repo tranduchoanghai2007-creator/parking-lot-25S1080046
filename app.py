@@ -6,7 +6,9 @@ bai_xe = []  # mỗi xe: {"bien_so": ..., "loai": ..., "gio_vao": ...}
 
 
 def gui_xe(bien_so, loai, gio_vao):
-    if loai not in GIA_CO_BAN:
+    if not bien_so or loai not in GIA_CO_BAN:
+        return False
+    if not isinstance(gio_vao, int) or isinstance(gio_vao, bool) or not (0 <= gio_vao <= 23):
         return False
     if len(bai_xe) >= SUC_CHUA:
         return False
@@ -32,3 +34,9 @@ def lay_xe(bien_so, gio_ra):
 
 if __name__ == "__main__":
     print("Quản lý nhà gửi xe")
+    print("Gửi xe 1 (hợp lệ):", gui_xe("75A-11111", "xe_may", 7))
+    print("Gửi xe trùng biển:", gui_xe("75A-11111", "xe_may", 8))
+    print("Gửi loại xe sai:", gui_xe("75A-22222", "xe_dap", 8))
+    print("Gửi xe 2 (hợp lệ):", gui_xe("75A-22222", "o_to", 9))
+    print("Gửi xe 3 (hợp lệ):", gui_xe("75A-33333", "xe_may", 10))
+    print("Gửi xe 4 (đầy bãi):", gui_xe("75A-44444", "xe_may", 11))
