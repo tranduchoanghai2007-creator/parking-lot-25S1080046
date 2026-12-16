@@ -34,6 +34,9 @@ def xem_bai_xe():
 
 
 def lay_xe(bien_so, gio_ra):
+    if not bien_so or not isinstance(gio_ra, int) or isinstance(gio_ra, bool) or not (0 <= gio_ra <= 23):
+        return -1
+
     for i, xe in enumerate(bai_xe):
         if xe["bien_so"] == bien_so:
             if gio_ra < xe["gio_vao"]:
@@ -53,7 +56,4 @@ if __name__ == "__main__":
     print("Gửi xe trùng biển:", gui_xe("75A-11111", "xe_may", 8))
     print("Gửi loại xe sai:", gui_xe("75A-22222", "xe_dap", 8))
     print("Gửi xe 2 (hợp lệ):", gui_xe("75A-22222", "o_to", 9))
-    print("Số chỗ trống hiện tại:", xem_bai_xe())
-    print("Gửi xe 3 (hợp lệ):", gui_xe("75A-33333", "xe_may", 10))
-    print("Gửi xe 4 (đầy bãi):", gui_xe("75A-44444", "xe_may", 11))
-    print("Số chỗ trống khi đầy:", xem_bai_xe())
+    print("Số chỗ trống hiện tại:", xem_bai
