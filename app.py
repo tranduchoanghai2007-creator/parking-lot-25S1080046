@@ -34,7 +34,16 @@ def xem_bai_xe():
 
 
 def lay_xe(bien_so, gio_ra):
-    pass
+    for i, xe in enumerate(bai_xe):
+        if xe["bien_so"] == bien_so:
+            if gio_ra < xe["gio_vao"]:
+                return -1
+            so_gio = gio_ra - xe["gio_vao"]
+            gio_vuot = max(0, so_gio - 2)
+            phi = GIA_CO_BAN[xe["loai"]] + gio_vuot * PHI_MOI_GIO
+            bai_xe.pop(i)
+            return phi
+    return -1
 
 
 if __name__ == "__main__":
