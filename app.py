@@ -25,9 +25,12 @@ def gui_xe(bien_so, loai, gio_vao):
 
 
 def xem_bai_xe():
-    for xe in bai_xe:
-        print(f"Biển số: {xe['bien_so']} | Loại xe: {xe['loai']} | Giờ vào: {xe['gio_vao']}")
-    return SUC_CHUA - len(bai_xe)
+    if not bai_xe:
+        print("Bãi xe hiện đang trống.")
+    else:
+        for xe in bai_xe:
+            print(f"Biển số: {xe['bien_so']} | Loại xe: {xe['loai']} | Giờ vào: {xe['gio_vao']}")
+    return max(0, SUC_CHUA - len(bai_xe))
 
 
 def lay_xe(bien_so, gio_ra):
@@ -36,9 +39,12 @@ def lay_xe(bien_so, gio_ra):
 
 if __name__ == "__main__":
     print("Quản lý nhà gửi xe")
+    print("Số chỗ trống ban đầu:", xem_bai_xe())
     print("Gửi xe 1 (hợp lệ):", gui_xe("75A-11111", "xe_may", 7))
     print("Gửi xe trùng biển:", gui_xe("75A-11111", "xe_may", 8))
     print("Gửi loại xe sai:", gui_xe("75A-22222", "xe_dap", 8))
     print("Gửi xe 2 (hợp lệ):", gui_xe("75A-22222", "o_to", 9))
+    print("Số chỗ trống hiện tại:", xem_bai_xe())
     print("Gửi xe 3 (hợp lệ):", gui_xe("75A-33333", "xe_may", 10))
     print("Gửi xe 4 (đầy bãi):", gui_xe("75A-44444", "xe_may", 11))
+    print("Số chỗ trống khi đầy:", xem_bai_xe())
